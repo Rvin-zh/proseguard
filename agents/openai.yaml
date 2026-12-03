@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProseGuard"
+  short_description: "De-AI writing with Sepia, Humanizer, and sentence-level CLI enforcement"
+  default_prompt: "Use $proseguard to audit my sources, draft sentence-by-sentence with doc_editor.py, and strip AI tells without changing facts."

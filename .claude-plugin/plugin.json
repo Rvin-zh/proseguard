@@ -1,0 +1,14 @@
+{
+  "name": "proseguard",
+  "description": "Source-verified, sentence-by-sentence de-AI writing system combining Sepia, Humanizer, and ligature-safe PDF rendering.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arvin Zaheri",
+    "url": "https://github.com/Rvin-zh"
+  },
+  "homepage": "https://github.com/Rvin-zh/proseguard",
+  "repository": "https://github.com/Rvin-zh/proseguard",
+  "license": "MIT",
+  "keywords": ["writing", "humanizer", "sepia", "de-ai", "cv", "pdf"],
+  "skills": ["./"]
+}

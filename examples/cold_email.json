@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "to": "prof.smith@university.edu",
+    "subject": "Prospective MSc Student (Fall 2027) - Retrieval Evaluation",
+    "salutation": "Dear Professor Smith,",
+    "signoff": "Best regards,",
+    "signature": "Alex Rivera"
+  },
+  "section_order": [
+    "p1",
+    "p2"
+  ],
+  "sections": {
+    "p1": [
+      "I am applying to the MSc Computer Science programme for Fall 2027 and writing to inquire about supervision.",
+      "Your group's work on attribution benchmarks for retrieval-augmented models matches failure modes I saw in production."
+    ],
+    "p2": [
+      "My senior project repository is github.com/alexrivera/citecheck; my CV and transcript are attached.",
+      "Are you expecting to take new MSc students for Fall 2027?"
+    ]
+  },
+  "audit_log": [
+    {
+      "op": "init",
+      "timestamp": "2026-12-03T00:58:59.302476+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "to",
+      "value": "prof.smith@university.edu",
+      "timestamp": "2026-12-03T00:58:59.365135+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "subject",
+      "value": "Prospective MSc Student (Fall 2027) - Retrieval Evaluation",
+      "timestamp": "2026-12-03T00:58:59.426888+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "salutation",
+      "value": "Dear Professor Smith,",
+      "timestamp": "2026-12-03T00:58:59.487341+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "signoff",
+      "value": "Best regards,",
+      "timestamp": "2026-12-03T00:58:59.549585+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "signature",
+      "value": "Alex Rivera",
+      "timestamp": "2026-12-03T00:58:59.611320+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p1",
+      "index": 0,
+      "sentence": "I am applying to the MSc Computer Science programme for Fall 2027 and writing to ask about supervision in your lab.",
+      "timestamp": "2026-12-03T00:58:59.672579+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p1",
+      "index": 0,
+      "words_changed": 4,
+      "before": "I am applying to the MSc Computer Science programme for Fall 2027 and writing to ask about supervision in your lab.",
+      "after": "I am applying to the MSc Computer Science programme for Fall 2027 and writing to inquire about supervision.",
+      "timestamp": "2026-12-03T00:58:59.734102+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p1",
+      "index": 1,
+      "sentence": "Your recent work on attribution benchmarks for retrieval-augmented models connects directly to bugs I encountered in production.",
+      "timestamp": "2026-12-03T00:58:59.795127+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p1",
+      "index": 1,
+      "words_changed": 6,
+      "before": "Your recent work on attribution benchmarks for retrieval-augmented models connects directly to bugs I encountered in production.",
+      "after": "Your group's work on attribution benchmarks for retrieval-augmented models matches failure modes I saw in production.",
+      "timestamp": "2026-12-03T00:58:59.856500+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p2",
+      "index": 0,
+      "sentence": "My senior project code is public at github.com/alexrivera/citecheck, and my CV and transcript are attached.",
+      "timestamp": "2026-12-03T00:58:59.917456+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p2",
+      "index": 0,
+      "words_changed": 4,
+      "before": "My senior project code is public at github.com/alexrivera/citecheck, and my CV and transcript are attached.",
+      "after": "My senior project repository is github.com/alexrivera/citecheck; my CV and transcript are attached.",
+      "timestamp": "2026-12-03T00:58:59.980292+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p2",
+      "index": 1,
+      "sentence": "Are you planning to accept new MSc students for Fall 2027?",
+      "timestamp": "2026-12-03T00:59:00.044642+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p2",
+      "index": 1,
+      "words_changed": 2,
+      "before": "Are you planning to accept new MSc students for Fall 2027?",
+      "after": "Are you expecting to take new MSc students for Fall 2027?",
+      "timestamp": "2026-12-03T00:59:00.107741+00:00"
+    }
+  ]
+}

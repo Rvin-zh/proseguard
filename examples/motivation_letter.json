@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "name": "Alex Rivera",
+    "contact": "Toronto, Canada | alex.rivera@example.com | github.com/alexrivera",
+    "title": "Statement of Purpose - MSc Computer Science",
+    "recipient": "Admissions Committee",
+    "salutation": "Dear Admissions Committee,",
+    "signoff": "Sincerely,",
+    "signature": "Alex Rivera"
+  },
+  "section_order": [
+    "p1",
+    "p2",
+    "p3"
+  ],
+  "sections": {
+    "p1": [
+      "Building retrieval tools for legal teams showed me that accuracy scores alone rarely predict user trust.",
+      "Teams need verifiable citations and clear failure signals before they act on an answer."
+    ],
+    "p2": [
+      "In 2026, I graduated in Computer Science (3.91/4.0 GPA) after building a citation-checked document search engine for my senior project.",
+      "Testing it revealed a stubborn split: either retrieval missed the right paragraph or the model misread it."
+    ],
+    "p3": [
+      "I am applying to the MSc programme to build evaluation suites that separate retrieval misses from reading errors.",
+      "After graduating, I plan to work in applied NLP research on verifiable search systems."
+    ]
+  },
+  "audit_log": [
+    {
+      "op": "init",
+      "timestamp": "2026-12-03T00:58:57.757734+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "name",
+      "value": "Alex Rivera",
+      "timestamp": "2026-12-03T00:58:57.817072+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "contact",
+      "value": "Toronto, Canada | alex.rivera@example.com | github.com/alexrivera",
+      "timestamp": "2026-12-03T00:58:57.875117+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "title",
+      "value": "Statement of Purpose - MSc Computer Science",
+      "timestamp": "2026-12-03T00:58:57.933142+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "recipient",
+      "value": "Admissions Committee",
+      "timestamp": "2026-12-03T00:58:57.992035+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "salutation",
+      "value": "Dear Admissions Committee,",
+      "timestamp": "2026-12-03T00:58:58.052237+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "signoff",
+      "value": "Sincerely,",
+      "timestamp": "2026-12-03T00:58:58.110996+00:00"
+    },
+    {
+      "op": "set-meta",
+      "key": "signature",
+      "value": "Alex Rivera",
+      "timestamp": "2026-12-03T00:58:58.169154+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p1",
+      "index": 0,
+      "sentence": "Working on retrieval pipelines for legal teams showed me that accuracy benchmarks on their own rarely predict real user trust.",
+      "timestamp": "2026-12-03T00:58:58.228191+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p1",
+      "index": 0,
+      "words_changed": 8,
+      "before": "Working on retrieval pipelines for legal teams showed me that accuracy benchmarks on their own rarely predict real user trust.",
+      "after": "Building retrieval tools for legal teams showed me that accuracy scores alone rarely predict user trust.",
+      "timestamp": "2026-12-03T00:58:58.289569+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p1",
+      "index": 1,
+      "sentence": "Teams need clear source citations and predictable failure signals before they rely on an assistant.",
+      "timestamp": "2026-12-03T00:58:58.351488+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p1",
+      "index": 1,
+      "words_changed": 5,
+      "before": "Teams need clear source citations and predictable failure signals before they rely on an assistant.",
+      "after": "Teams need verifiable citations and clear failure signals before they act on an answer.",
+      "timestamp": "2026-12-03T00:58:58.408728+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p2",
+      "index": 0,
+      "sentence": "In 2026, I completed my BSc in Computer Science with a 3.91/4.0 GPA and built a citation-checked document search engine for my senior project.",
+      "timestamp": "2026-12-03T00:58:58.465308+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p2",
+      "index": 0,
+      "words_changed": 7,
+      "before": "In 2026, I completed my BSc in Computer Science with a 3.91/4.0 GPA and built a citation-checked document search engine for my senior project.",
+      "after": "In 2026, I graduated in Computer Science (3.91/4.0 GPA) after building a citation-checked document search engine for my senior project.",
+      "timestamp": "2026-12-03T00:58:58.525388+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p2",
+      "index": 1,
+      "sentence": "Testing that prototype revealed an annoying split: either retrieval missed the right paragraph or the language model misread the retrieved text.",
+      "timestamp": "2026-12-03T00:58:58.588058+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p2",
+      "index": 1,
+      "words_changed": 8,
+      "before": "Testing that prototype revealed an annoying split: either retrieval missed the right paragraph or the language model misread the retrieved text.",
+      "after": "Testing it revealed a stubborn split: either retrieval missed the right paragraph or the model misread it.",
+      "timestamp": "2026-12-03T00:58:58.649690+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p3",
+      "index": 0,
+      "sentence": "I am applying to the MSc programme to study formal evaluation suites that separate retrieval errors from generation mistakes.",
+      "timestamp": "2026-12-03T00:58:58.710761+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p3",
+      "index": 0,
+      "words_changed": 8,
+      "before": "I am applying to the MSc programme to study formal evaluation suites that separate retrieval errors from generation mistakes.",
+      "after": "I am applying to the MSc programme to build evaluation suites that separate retrieval misses from reading errors.",
+      "timestamp": "2026-12-03T00:58:58.771434+00:00"
+    },
+    {
+      "op": "add-sentence",
+      "section": "p3",
+      "index": 1,
+      "sentence": "After graduating, I plan to work in applied NLP research on verifiable enterprise search.",
+      "timestamp": "2026-12-03T00:58:58.832323+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p3",
+      "index": 1,
+      "words_changed": 2,
+      "before": "After graduating, I plan to work in applied NLP research on verifiable enterprise search.",
+      "after": "After graduating, I plan to work in applied NLP research on verifiable search systems.",
+      "timestamp": "2026-12-03T00:58:58.893370+00:00"
+    }
+  ]
+}

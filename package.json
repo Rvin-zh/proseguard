@@ -1,0 +1,11 @@
+{
+  "name": "proseguard",
+  "private": true,
+  "description": "Source-verified, sentence-by-sentence de-AI writing system combining Sepia, Humanizer, and ligature-safe PDF rendering.",
+  "license": "MIT",
+  "repository": "github:Rvin-zh/proseguard",
+  "keywords": ["pi-package", "agent-skills", "humanizer", "sepia"],
+  "pi": {
+    "skills": ["./"]
+  }
+}

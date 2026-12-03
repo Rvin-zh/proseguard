@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "proseguard",
+  "owner": {
+    "name": "Arvin Zaheri",
+    "url": "https://github.com/Rvin-zh"
+  },
+  "description": "Install ProseGuard as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "proseguard",
+      "source": "./",
+      "description": "Source-verified, sentence-by-sentence de-AI writing system combining Sepia, Humanizer, and ligature-safe PDF rendering.",
+      "license": "MIT",
+      "keywords": ["writing", "humanizer", "sepia", "de-ai", "cv", "pdf"]
+    }
+  ]
+}

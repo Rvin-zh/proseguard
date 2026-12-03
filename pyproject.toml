@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proseguard"
+version = "1.0.0"
+description = "Source-verified, sentence-by-sentence de-AI writing system combining Sepia, Humanizer, and ligature-safe PDF rendering for Codex, Claude Code, and Cursor."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["reportlab>=4.0", "pypdf>=4.0"]
+dev = ["pytest>=8.0", "reportlab>=4.0", "pypdf>=4.0"]
+
+[project.scripts]
+proseguard = "proseguard.editor:main"
+proseguard-pdf = "proseguard.renderer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,10 @@
+---
+description: Enforce ProseGuard sentence-by-sentence de-AI drafting and source verification for documents
+globs: ["**/*.json", "**/*.md", "**/*.txt"]
+alwaysApply: false
+---
+
+When drafting or editing CVs, motivation letters, cover letters, research proposals, or outreach emails:
+1. Audit source files first and never invent metrics, dates, or attributions.
+2. Use `python3 scripts/doc_editor.py` (`init`, `set-meta`, `add-sentence`, `edit-sentence`, `stats`) rather than writing prose directly.
+3. Run `stats` until slop words, formula phrases, contrast frames, triads, dashes/curly quotes, and flat sentence runs are clean.
