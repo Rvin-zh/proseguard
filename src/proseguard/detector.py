@@ -131,6 +131,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
     passive_count = 0
     repeated_opener_count = 0
     flat_run_count = 0
+    math_pattern_count = 0
     dash_quote_count = 0
     over_punct_count = 0
 
@@ -159,6 +160,43 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
                             f"to 7-12 words or merging/expanding an adjacent sentence."
                         ),
                     })
+
+        # Detect monotonic ladders (4+ strictly increasing/decreasing lengths)
+        if len(lengths) >= 4:
+            diffs = [lengths[i + 1] - lengths[i] for i in range(len(lengths) - 1)]
+            for i in range(len(diffs) - 2):
+                w_diffs = diffs[i : i + 3]
+                if all(d > 0 for d in w_diffs) or all(d < 0 for d in w_diffs):
+                    math_pattern_count += 1
+                    directives.append({
+                        "location": f"{sec}:{i + 1}",
+                        "type": "monotonic_ladder",
+                        "instruction": (
+                            f"Lengths {lengths[i:i+4]} form a monotonic progression; "
+                            "break the predictable step pattern."
+                        ),
+                    })
+                    break
+
+        # Detect alternating short-long-short-long oscillation (4+ sentences)
+        if len(lengths) >= 4:
+            diffs = [lengths[i + 1] - lengths[i] for i in range(len(lengths) - 1)]
+            for i in range(len(diffs) - 2):
+                d0, d1, d2 = diffs[i], diffs[i + 1], diffs[i + 2]
+                if (
+                    abs(d0) >= 4 and abs(d1) >= 4 and abs(d2) >= 4
+                    and ((d0 > 0 and d1 < 0 and d2 > 0) or (d0 < 0 and d1 > 0 and d2 < 0))
+                ):
+                    math_pattern_count += 1
+                    directives.append({
+                        "location": f"{sec}:{i + 1}",
+                        "type": "alternating_metronome",
+                        "instruction": (
+                            f"Lengths {lengths[i:i+4]} alternate short-long-short-long; "
+                            "put two medium/short or two longer sentences next to each other."
+                        ),
+                    })
+                    break
 
         prev_opener = ""
         for idx, sent in enumerate(sents):
@@ -306,6 +344,20 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
             "instruction": f"Document has {total_parens} parenthetical asides; integrate key facts into main clauses.",
         })
 
+    if len(section_reports) >= 3:
+        sec_sent_counts = [s["sentences"] for s in section_reports]
+        sec_word_counts = [s["words"] for s in section_reports]
+        if len(set(sec_sent_counts)) == 1 and max(sec_word_counts) - min(sec_word_counts) <= 8:
+            math_pattern_count += 1
+            directives.append({
+                "location": "global",
+                "type": "uniform_paragraphs",
+                "instruction": (
+                    f"All {len(section_reports)} sections have {sec_sent_counts[0]} sentences "
+                    f"and nearly identical word counts {sec_word_counts}; vary paragraph depth."
+                ),
+            })
+
     global_metrics = sentence_length_metrics(all_lengths)
 
     rhythm_penalty = 0
@@ -341,6 +393,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
         + passive_count * 6
         + repeated_opener_count * 8
         + flat_run_count * 12
+        + math_pattern_count * 10
         + dash_quote_count * 6
         + over_punct_count * 6
         + rhythm_penalty
@@ -362,6 +415,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
             "passive_clusters": passive_count,
             "repeated_openers": repeated_opener_count,
             "flat_runs": flat_run_count,
+            "math_rhythm_patterns": math_pattern_count,
             "dashes_and_curly_quotes": dash_quote_count,
             "over_punctuation": over_punct_count,
         },

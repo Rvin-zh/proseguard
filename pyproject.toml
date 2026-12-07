@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proseguard"
-version = "1.3.0"
+version = "1.4.0"
 description = "Source-verified, sentence-by-sentence de-AI writing system combining Sepia, Humanizer, and ligature-safe PDF rendering for Codex, Claude Code, and Cursor."
 readme = "README.md"
 license = {text = "MIT"}

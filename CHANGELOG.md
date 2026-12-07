@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Adds **mathematical rhythm pattern detection** (`monotonic_ladder`, `alternating_metronome`, `uniform_paragraphs`) to `src/proseguard/detector.py` and prints per-section sentence word counts in `score`.
+- Updates `SKILL.md` and `references/humanize-loop.md` so agents explicitly track per-sentence word counts to avoid predictable length progressions or oscillations.
+
 ## 1.3.0
 
 - Adds **user voice calibration**: agents ask the user for 2–3 sentences they wrote themselves and run `doc_editor.py calibrate` (`analyze_voice_sample` in `detector.py`) to extract and store their natural sentence rhythm, contractions, and punctuation habits in `metadata.voice_profile`.

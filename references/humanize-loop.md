@@ -21,8 +21,12 @@ Match the user's actual phrasing, contraction rate, and sentence-length spread. 
 
 AI models default to metronomic 16–22 word sentences. Force burstiness inside every paragraph using these prompt rules:
 
-- **Paragraph Rhythm Target:** Mix at least one **short punch (6–12 words)**, one or two **medium sentences (14–22 words)**, and at most one **longer sentence (24–34 words)**.
-- **No Flat Runs:** Never write 3+ adjacent sentences within 3 words of each other.
+- **Paragraph Rhythm Target:** Mix short (`6–12w`), medium (`14–22w`), and longer (`24–34w`) sentences organically.
+- **Avoid Mathematical Sentence-Length Patterns:** Track the word count of every sentence you add (`add-sentence` and `score` print them) and avoid:
+  - **Flat runs:** `[18, 19, 18]` (3+ sentences within 3 words)
+  - **Monotonic ladders:** `[8, 13, 18, 24]` or `[25, 19, 14, 9]` (4+ strictly increasing/decreasing lengths)
+  - **Alternating metronomes:** `[10, 22, 9, 24]` (short-long-short-long oscillation)
+  - **Uniform paragraphs:** Every paragraph having the exact same sentence count and nearly identical word count.
 - **Target Metrics (`doc_editor.py score`):**
   - Sentence-length standard deviation (`SD`): **>= 4.5 words**
   - Mean consecutive length delta (`avg_delta`): **>= 4.5 words**

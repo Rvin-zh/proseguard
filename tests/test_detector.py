@@ -71,6 +71,37 @@ class TestDetector(unittest.TestCase):
         self.assertIn("ellipsis", types)
         self.assertIn("parenthetical_overuse", types)
 
+    def test_mathematical_rhythm_patterns(self) -> None:
+        ladder_doc = {
+            "section_order": ["p1"],
+            "sections": {
+                "p1": [
+                    "Short opener here.",
+                    "This second sentence has eight total words.",
+                    "A third sentence grows longer with fourteen words in this exact line.",
+                    "Finally this fourth sentence stretches out much further so it hits twenty one total words here.",
+                ]
+            },
+        }
+        ladder_res = score_document(ladder_doc)
+        self.assertGreater(ladder_res["counts"]["math_rhythm_patterns"], 0)
+        self.assertIn("monotonic_ladder", {d["type"] for d in ladder_res["directives"]})
+
+        alt_doc = {
+            "section_order": ["p1"],
+            "sections": {
+                "p1": [
+                    "Short line one.",
+                    "This second sentence expands with plenty of concrete detail so it reaches twenty words.",
+                    "Short line two.",
+                    "This fourth sentence also expands with concrete detail so it reaches nineteen words.",
+                ]
+            },
+        }
+        alt_res = score_document(alt_doc)
+        self.assertGreater(alt_res["counts"]["math_rhythm_patterns"], 0)
+        self.assertIn("alternating_metronome", {d["type"] for d in alt_res["directives"]})
+
     def test_voice_calibration_and_cli(self) -> None:
         sample = "I built the parser in Python. It failed on nested tables, so I wrote 20 tests. That didn't take long."
         prof = analyze_voice_sample(sample)

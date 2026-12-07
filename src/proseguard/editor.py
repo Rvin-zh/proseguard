@@ -259,6 +259,8 @@ def cmd_score(args: argparse.Namespace) -> None:
         f"Rhythm: mean={r['mean']}w, SD={r['sd']}w, avg_delta={r['delta']}w, "
         f"short(<=12w)={int(r['short_share'] * 100)}%, long(>=22w)={int(r['long_share'] * 100)}%"
     )
+    for sec in res["sections"]:
+        print(f"  {sec['section']} lengths: {sec['lengths']} (total {sec['words']}w)")
     print(f"Pattern counts: {res['counts']}")
     if res["directives"]:
         print("Rewrite directives:")

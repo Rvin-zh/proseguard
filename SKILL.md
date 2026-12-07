@@ -7,7 +7,7 @@ description: |
   cold emails, or technical prose for Codex, Claude Code, and Cursor.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # ProseGuard — De-AI Document Drafting & Verification
@@ -28,7 +28,8 @@ ProseGuard combines **Sepia** (`Nanako0129/sepia`) and **Humanizer** (`blader/hu
    - Draft each sentence with `add-sentence`, then simplify and strip AI patterns with `edit-sentence` (`>1` word changed).
 3. **Run Diagnostics & Humanize Loop:**
    - Run `python3 scripts/doc_editor.py stats <doc.json>` and `python3 scripts/doc_editor.py loop <doc.json> --target-score 15`.
-   - Fix every flagged pattern (`slop_word`, `contrast_frame`, `shallow_ing`, `triad`, `flat_run`, `low_burstiness`, `repeated_opener`) with `edit-sentence` (`>1` word changed) until `loop` passes.
+   - Track the per-sentence word counts printed by `add-sentence` / `score` and avoid mathematical rhythm tells: flat runs (`[18, 19, 18]`), monotonic ladders (`[8, 13, 18, 24]`), alternating metronomes (`[9, 23, 8, 22]`), and uniform paragraph sizes (`[3, 3, 3]` sentences).
+   - Fix every flagged pattern (`slop_word`, `contrast_frame`, `shallow_ing`, `triad`, `flat_run`, `monotonic_ladder`, `alternating_metronome`, `uniform_paragraphs`, `over_punctuation`, `repeated_opener`) with `edit-sentence` (`>1` word changed) until `loop` passes.
 4. **Render & Verify PDFs:**
    - Use `src/proseguard/renderer.py` (ReportLab + embedded TrueType sans-serif fonts) to prevent `ti`/`fi`/`ft`/`ff` ligature corruption, verify page count and text extraction via `pypdf`, and inspect the rendered PDF visually.
 
