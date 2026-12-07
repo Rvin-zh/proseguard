@@ -16,7 +16,7 @@
   "sections": {
     "p1": [
       "Building retrieval tools for legal teams showed me that accuracy scores alone rarely predict user trust.",
-      "Teams need verifiable citations and clear failure signals before they act on an answer."
+      "Teams need verifiable citations before they trust an answer."
     ],
     "p2": [
       "In 2026, I graduated in Computer Science (3.91/4.0 GPA) after building a citation-checked document search engine for my senior project.",
@@ -24,7 +24,7 @@
     ],
     "p3": [
       "I am applying to the MSc programme to build evaluation suites that separate retrieval misses from reading errors.",
-      "After graduating, I plan to work in applied NLP research on verifiable search systems."
+      "After graduating, I plan to build verifiable search systems."
     ]
   },
   "audit_log": [
@@ -169,6 +169,24 @@
       "before": "After graduating, I plan to work in applied NLP research on verifiable enterprise search.",
       "after": "After graduating, I plan to work in applied NLP research on verifiable search systems.",
       "timestamp": "2026-12-03T00:58:58.893370+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p1",
+      "index": 1,
+      "words_changed": 6,
+      "before": "Teams need verifiable citations and clear failure signals before they act on an answer.",
+      "after": "Teams need verifiable citations before they trust an answer.",
+      "timestamp": "2026-12-07T21:29:10.384153+00:00"
+    },
+    {
+      "op": "edit-sentence",
+      "section": "p3",
+      "index": 1,
+      "words_changed": 6,
+      "before": "After graduating, I plan to work in applied NLP research on verifiable search systems.",
+      "after": "After graduating, I plan to build verifiable search systems.",
+      "timestamp": "2026-12-07T21:29:10.445382+00:00"
     }
   ]
 }

@@ -61,7 +61,12 @@ def main() -> None:
     if not claude_market.get("plugins"):
         raise SystemExit(".claude-plugin/marketplace.json must define plugins.")
 
-    for ref in ("references/sepia-protocol.md", "references/humanizer-patterns.md", "references/playbooks.md"):
+    for ref in (
+        "references/sepia-protocol.md",
+        "references/humanizer-patterns.md",
+        "references/humanize-loop.md",
+        "references/playbooks.md",
+    ):
         if not (ROOT / ref).exists():
             raise SystemExit(f"Missing reference file: {ref}")
 

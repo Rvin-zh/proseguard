@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sentence-by-sentence document editor enforcing single-sentence additions,
-multi-word (>1 word) revisions, and Sepia/Humanizer style diagnostics.
+multi-word (>1 word) revisions, Sepia/Humanizer style diagnostics, and an
+iterative AI-score reduction loop.
 """
 
 from __future__ import annotations
@@ -13,46 +14,14 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ABBREV_PATTERN = re.compile(r"\b(?:Dr|Prof|Mr|Ms|Mrs|Sr|Jr|St|No|Fig|Eq|al)\.")
-
-BANNED_WORDS = [
-    "delve", "foster", "fosters", "fostered", "fostering",
-    "leverage", "leverages", "leveraged", "leveraging",
-    "robust", "tapestry", "testament", "seamless", "seamlessly",
-    "pivotal", "multifaceted", "landscape", "navigate", "navigating",
-    "underscore", "underscores", "underscored", "underscoring",
-    "genuinely", "importantly", "crucial", "intricate", "intricacies",
-    "vibrant", "palpable", "profound", "resonate", "resonates",
-    "elevate", "embrace", "transcend", "unravel", "ignite", "grapple",
-    "weave", "weaving", "myriad", "nuance", "nuanced", "beacon",
-    "journey", "realm", "garner", "bolstered", "showcase", "showcasing",
-    "meticulous", "meticulously", "additionally", "enduring", "interplay",
-    "quietly", "valuable", "enhance", "enhancing", "kaleidoscope",
-    "symphony", "camaraderie", "solace", "resilience", "fleeting", "bustling",
-]
-
-FORMULA_PHRASES = [
-    "align with", "aligns with", "paving the way", "it's important to note",
-    "it is important to note", "it's worth noting", "it is worth noting",
-    "stands as", "serves as", "functions as", "operates as",
-    "highlighting", "emphasizing", "symbolizing", "cultivating", "encompassing",
-    "the real question is", "at its core", "what really matters", "fundamentally",
-    "in a world of", "in a world where", "cautionary tale", "bottom line:",
-]
-
-CONTRAST_PATTERNS = [
-    re.compile(r"\bnot only\b.*?\bbut\b", re.IGNORECASE),
-    re.compile(r"\bnot just\b.*?\bbut\b", re.IGNORECASE),
-    re.compile(r"\bnot merely\b.*?\bbut\b", re.IGNORECASE),
-    re.compile(r"\bit(?:'s| is) not\b.*?\bit(?:'s| is)\b", re.IGNORECASE),
-    re.compile(r"\bnot\s+[^,.]+,\s*but\b", re.IGNORECASE),
-    re.compile(r"\brather than\b", re.IGNORECASE),
-]
-
-TRIAD_PATTERN = re.compile(
-    r"\b[A-Za-z0-9'-]+(?:\s+[A-Za-z0-9'-]+){0,4},\s+"
-    r"[A-Za-z0-9'-]+(?:\s+[A-Za-z0-9'-]+){0,4},\s+and\s+"
-    r"[A-Za-z0-9'-]+(?:\s+[A-Za-z0-9'-]+){0,4}"
+from proseguard.detector import (
+    ABBREV_PATTERN,
+    BANNED_WORDS,
+    CONTRAST_PATTERNS,
+    FORMULA_PHRASES,
+    TRIAD_PATTERN,
+    score_document,
+    tokenize_words,
 )
 
 
@@ -86,10 +55,6 @@ def is_single_sentence(text: str) -> tuple[bool, str]:
         snippet = cleaned[max(0, boundary.start() - 15) : boundary.end() + 15]
         return False, f"Input appears to contain multiple sentences near: {snippet!r}"
     return True, ""
-
-
-def tokenize_words(text: str) -> list[str]:
-    return re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text.lower())
 
 
 def count_word_changes(old_text: str, new_text: str) -> int:
@@ -280,6 +245,60 @@ def cmd_stats(args: argparse.Namespace) -> None:
     print(f"Dashes/quotes: em={report['em_dashes']}, en={report['en_dashes']}, curly={report['curly_quotes']}")
 
 
+def cmd_score(args: argparse.Namespace) -> None:
+    path = Path(args.doc)
+    doc = load_doc(path)
+    res = score_document(doc)
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return
+    print(f"=== AI-Risk Score for {path.name}: {res['ai_risk_score']}/100 ({res['risk_band']}) ===")
+    r = res["rhythm"]
+    print(
+        f"Rhythm: mean={r['mean']}w, SD={r['sd']}w, avg_delta={r['delta']}w, "
+        f"short(<=12w)={int(r['short_share'] * 100)}%, long(>=22w)={int(r['long_share'] * 100)}%"
+    )
+    print(f"Pattern counts: {res['counts']}")
+    if res["directives"]:
+        print("Rewrite directives:")
+        for d in res["directives"]:
+            print(f"  - [{d['location']}] ({d['type']}): {d['instruction']}")
+    else:
+        print("Rewrite directives: none (clean)")
+
+
+def cmd_loop(args: argparse.Namespace) -> None:
+    path = Path(args.doc)
+    doc = load_doc(path)
+    res = score_document(doc)
+    target = args.target_score
+    passed = res["ai_risk_score"] <= target
+    payload = {
+        "document": str(path),
+        "current_score": res["ai_risk_score"],
+        "target_score": target,
+        "passed": passed,
+        "rhythm": res["rhythm"],
+        "next_actions": [
+            f"Run edit-sentence on [{d['location']}] -> {d['instruction']}"
+            for d in res["directives"]
+        ],
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2))
+    else:
+        status = "PASS" if passed else "NEEDS_REVISION"
+        print(f"=== Humanize Loop [{status}]: score={res['ai_risk_score']}/100 (target <= {target}) ===")
+        if passed:
+            print("Document meets the target threshold. Proceed to PDF rendering or final free-detector check.")
+        else:
+            for action in payload["next_actions"]:
+                print(f"  * {action}")
+            print("Re-run `score` or `loop` after applying edit-sentence revisions.")
+    if args.fail_on_target and not passed:
+        sys.exit(2)
+
+
 def cmd_export(args: argparse.Namespace) -> None:
     path = Path(args.doc)
     doc = load_doc(path)
@@ -340,6 +359,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_stats = sub.add_parser("stats", help="Print sentence stats and Sepia/Humanizer checks")
     p_stats.add_argument("doc")
     p_stats.set_defaults(func=cmd_stats)
+
+    p_score = sub.add_parser("score", help="Compute AI-risk score (0-100) and rewrite directives")
+    p_score.add_argument("doc")
+    p_score.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+    p_score.set_defaults(func=cmd_score)
+
+    p_loop = sub.add_parser("loop", help="Run humanize-loop check against a target AI-risk score")
+    p_loop.add_argument("doc")
+    p_loop.add_argument("--target-score", type=int, default=15, help="Target max AI-risk score (default: 15)")
+    p_loop.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+    p_loop.add_argument("--fail-on-target", action="store_true", help="Exit 2 if score exceeds target")
+    p_loop.set_defaults(func=cmd_loop)
 
     p_export = sub.add_parser("export", help="Export assembled prose from JSON")
     p_export.add_argument("doc")

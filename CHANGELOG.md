@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Adds `src/proseguard/detector.py`: offline AI-pattern and sentence-rhythm detector computing a 0–100 AI-risk score, sentence-length SD, consecutive length delta, short/long tail ratios, shallow `-ing` clauses, passive clusters, repeated openers, and per-sentence rewrite directives.
+- Adds `score` and `loop` CLI commands to `doc_editor.py` for iterative humanize-and-rescore loops (`--target-score`, `--json`, `--fail-on-target`).
+- Adds `references/humanize-loop.md` with sentence-length diversity prompts and free local/web AI detector guidance.
+
 ## 1.0.0
 
 Initial release of ProseGuard:

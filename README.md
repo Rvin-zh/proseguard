@@ -24,10 +24,10 @@ flowchart LR
     A[Source Files<br/>Transcripts, CVs, Repos] --> B[Stage 1: Fact Audit<br/>Verified Facts Only]
     B --> C[Stage 2: doc_editor.py<br/>add-sentence 1 at a time]
     C --> D[edit-sentence<br/>Sepia + Humanizer &gt;1 word diff]
-    D --> E[doc_editor.py stats<br/>Slop, Triads, Rhythm, Dashes]
-    E -->|Issues Found| D
-    E -->|Clean| F[renderer.py<br/>ReportLab + Embedded TTF]
-    F --> G[pypdf Ligature &<br/>Page-Count Check]
+    D --> E[detector.py: score &amp; loop<br/>SD, Burstiness, Slop, -ing, Openers]
+    E -->|Score &gt; Target| D
+    E -->|Pass| F[Optional Free Detector Check<br/>RoBERTa / Binoculars / GPTZero]
+    F --> G[renderer.py + pypdf<br/>Ligature-Safe A4 PDF]
 ```
 
 ### 2. Sentence-by-Sentence Enforcement Loop
@@ -133,10 +133,17 @@ python3 scripts/doc_editor.py edit-sentence "$DOC" p1 0 \
 # 5. Audit rhythm, slop words, contrast frames, triads, dashes, and audit counts
 python3 scripts/doc_editor.py stats "$DOC"
 
-# 6. Export plain text or render a ligature-safe A4 PDF
+# 6. Run AI-pattern & burstiness detector + iterative humanize loop
+python3 scripts/doc_editor.py score "$DOC"
+python3 scripts/doc_editor.py loop "$DOC" --target-score 15
+
+# 7. Export plain text or render a ligature-safe A4 PDF
 python3 scripts/doc_editor.py export "$DOC"
 python3 src/proseguard/renderer.py "$DOC" out.pdf
 ```
+
+### Sentence-Length Diversity Prompts & Free Detectors
+See [`references/humanize-loop.md`](references/humanize-loop.md) for copy-paste prompts that enforce mixed `6–12w` / `14–22w` / `24–34w` sentence lengths and instructions for pairing ProseGuard's offline `score`/`loop` with free detectors (local Hugging Face `roberta-base-openai-detector` / `Binoculars`, or free web checks like GPTZero).
 
 ---
 
