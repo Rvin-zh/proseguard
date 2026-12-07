@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from proseguard.detector import score_document, sentence_length_metrics
+from proseguard.detector import analyze_voice_sample, score_document, sentence_length_metrics
 
 
 class TestDetector(unittest.TestCase):
@@ -70,6 +70,28 @@ class TestDetector(unittest.TestCase):
         self.assertIn("comma_overload", types)
         self.assertIn("ellipsis", types)
         self.assertIn("parenthetical_overuse", types)
+
+    def test_voice_calibration_and_cli(self) -> None:
+        sample = "I built the parser in Python. It failed on nested tables, so I wrote 20 tests. That didn't take long."
+        prof = analyze_voice_sample(sample)
+        self.assertEqual(prof["sentences"], 3)
+        self.assertEqual(prof["contractions"], 1)
+        self.assertGreater(prof["sd_words"], 2.0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            doc_path = Path(tmp) / "cal.json"
+            cli = [sys.executable, str(ROOT / "scripts" / "doc_editor.py")]
+            subprocess.run([*cli, "init", str(doc_path)], check=True)
+            res = subprocess.run(
+                [*cli, "calibrate", str(doc_path), "--sample", sample],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("Calibrated voice from 3 sentence(s)", res.stdout)
+            data = json.loads(doc_path.read_text(encoding="utf-8"))
+            self.assertEqual(data["metadata"]["voice_sample"], sample)
+            self.assertEqual(data["metadata"]["voice_profile"]["sentences"], 3)
 
     def test_score_and_loop_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

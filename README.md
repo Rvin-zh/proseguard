@@ -21,7 +21,7 @@ ProseGuard fixes all three failure modes in one portable package:
 
 ```mermaid
 flowchart LR
-    A[Source Files<br/>Transcripts, CVs, Repos] --> R[Stage 0: Topic &amp; Background<br/>Reasoning Voice Plan]
+    A[Source Files +<br/>2-3 User Sentences] --> R[Stage 0: calibrate &amp;<br/>Topic/Background Reasoning]
     R --> B[Stage 1: Fact Audit<br/>Verified Facts Only]
     B --> C[Stage 2: doc_editor.py<br/>add-sentence 1 at a time]
     C --> D[edit-sentence<br/>Sepia + Humanizer &gt;1 word diff]
@@ -113,8 +113,10 @@ python3 -m pip install -e ".[pdf]"
 ```bash
 DOC=examples/my_letter.json
 
-# 1. Initialize document JSON
+# 1. Initialize document JSON & calibrate from 2-3 sentences the user wrote
 python3 scripts/doc_editor.py init "$DOC" --force
+python3 scripts/doc_editor.py calibrate "$DOC" --sample \
+  "I built the parser in Python. It failed on nested tables, so I wrote 20 tests. That fixed it."
 
 # 2. Set non-prose metadata
 python3 scripts/doc_editor.py set-meta "$DOC" name "Arvin Zaheri"

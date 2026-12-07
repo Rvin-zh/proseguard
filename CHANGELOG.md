@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Adds **user voice calibration**: agents ask the user for 2–3 sentences they wrote themselves and run `doc_editor.py calibrate` (`analyze_voice_sample` in `detector.py`) to extract and store their natural sentence rhythm, contractions, and punctuation habits in `metadata.voice_profile`.
+
 ## 1.2.0
 
 - Adds **Stage 0: Topic & Background Reasoning** to `SKILL.md`, `references/humanize-loop.md`, and `README.md` so agents calibrate voice, vocabulary ceiling, and reader assumptions to the author's actual background and topic before drafting.

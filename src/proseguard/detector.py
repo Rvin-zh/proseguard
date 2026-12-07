@@ -92,6 +92,29 @@ def sentence_length_metrics(lengths: list[int]) -> dict[str, float]:
     }
 
 
+def analyze_voice_sample(sample_text: str) -> dict[str, Any]:
+    """Extract tone, sentence-length rhythm, and punctuation habits from 2-3 user sentences."""
+    cleaned = sample_text.strip()
+    if not cleaned:
+        return {"sentences": 0, "mean_words": 0.0, "sd_words": 0.0, "contractions": 0, "dashes": 0, "semicolons": 0}
+    masked = ABBREV_PATTERN.sub("ABBR", cleaned)
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", masked) if p.strip()]
+    lengths = [len(tokenize_words(p)) for p in parts]
+    metrics = sentence_length_metrics(lengths)
+    contractions = len(re.findall(r"\b[a-z]+['’](?:t|re|ve|ll|d|s|m)\b", cleaned, re.IGNORECASE))
+    dashes = cleaned.count("—") + cleaned.count("–") + cleaned.count(" -- ")
+    semicolons = cleaned.count(";")
+    return {
+        "sentences": len(parts),
+        "lengths": lengths,
+        "mean_words": metrics["mean"],
+        "sd_words": metrics["sd"],
+        "contractions": contractions,
+        "dashes": dashes,
+        "semicolons": semicolons,
+    }
+
+
 def score_document(doc: dict[str, Any]) -> dict[str, Any]:
     """Analyze a ProseGuard JSON document and return an AI-risk score (0-100)
     plus concrete per-sentence rewrite directives.

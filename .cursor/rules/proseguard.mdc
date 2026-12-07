@@ -5,6 +5,7 @@ alwaysApply: false
 ---
 
 When drafting or editing CVs, motivation letters, cover letters, research proposals, or outreach emails:
-1. Audit source files first and never invent metrics, dates, or attributions.
-2. Use `python3 scripts/doc_editor.py` (`init`, `set-meta`, `add-sentence`, `edit-sentence`, `stats`) rather than writing prose directly.
-3. Run `stats` until slop words, formula phrases, contrast frames, triads, dashes/curly quotes, and flat sentence runs are clean.
+1. Ask the user for 2-3 sentences they wrote themselves and run `python3 scripts/doc_editor.py calibrate <doc.json> --sample "..."` to learn their tone.
+2. Audit source files first and never invent metrics, dates, or attributions.
+3. Use `python3 scripts/doc_editor.py` (`init`, `calibrate`, `set-meta`, `add-sentence`, `edit-sentence`, `stats`, `score`, `loop`) rather than writing prose directly.
+4. Run `loop --target-score 15` until slop words, formula phrases, contrast frames, triads, over-punctuation, dashes/curly quotes, and flat sentence runs are clean.

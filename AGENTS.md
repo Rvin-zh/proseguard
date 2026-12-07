@@ -4,8 +4,9 @@ ProseGuard is a portable de-AI writing skill and Python CLI package.
 
 ## Workflow Summary
 
-1. Read `SKILL.md` and `references/sepia-protocol.md` + `references/humanizer-patterns.md`.
-2. Audit the user's source files first. Never invent dates, scores, metrics, or attributions.
+1. Read `SKILL.md` and `references/sepia-protocol.md` + `references/humanizer-patterns.md` + `references/humanize-loop.md`.
+2. Ask the user for 2–3 sentences they wrote themselves and run `python3 scripts/doc_editor.py calibrate <doc.json> --sample "..."` to learn their tone.
+3. Audit the user's source files first. Never invent dates, scores, metrics, or attributions.
 3. Never write prose directly to document files. Use `python3 scripts/doc_editor.py`:
    - `init <doc.json> --force`
    - `set-meta <doc.json> <key> <value>`

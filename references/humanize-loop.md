@@ -1,8 +1,14 @@
 # Topic Reasoning, Humanize Loop & Over-Punctuation Guide
 
-## 0. Topic & Background Reasoning Step (Run Before Drafting)
+## 0. User Voice Calibration + Topic & Background Reasoning (Run Before Drafting)
 
-Before adding the first sentence, answer these four questions in 1 line each (and optionally record them with `set-meta voice_plan "..."`):
+First, **ask the user for 2–3 sentences they wrote themselves** (from a past email, note, or draft) so you learn their natural tone, sentence length, and punctuation habits:
+
+```bash
+python3 scripts/doc_editor.py calibrate <doc.json> --sample "Sentence one. Sentence two. Sentence three."
+```
+
+Match the user's actual phrasing, contraction rate, and sentence-length spread. Then answer these four questions in 1 line each before adding the first sentence:
 
 1. **Writer profile:** What is the writer's actual background (e.g., BSc Computer Engineering grad, applied AI engineer, founder), and what plain vocabulary fits them?
 2. **Topic & venue:** What is the document's exact purpose (MSc SOP, academic CV, cold email to a lab, technical postmortem), and what tone does that venue reward?

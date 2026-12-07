@@ -20,6 +20,7 @@ from proseguard.detector import (
     CONTRAST_PATTERNS,
     FORMULA_PHRASES,
     TRIAD_PATTERN,
+    analyze_voice_sample,
     score_document,
     tokenize_words,
 )
@@ -299,6 +300,28 @@ def cmd_loop(args: argparse.Namespace) -> None:
         sys.exit(2)
 
 
+def cmd_calibrate(args: argparse.Namespace) -> None:
+    path = Path(args.doc)
+    doc = load_doc(path)
+    sample = Path(args.file).read_text(encoding="utf-8").strip() if args.file else (args.sample or "").strip()
+    if not sample:
+        sys.exit("Error: provide --sample or --file with 2-3 sentences written by the user.")
+    profile = analyze_voice_sample(sample)
+    doc.setdefault("metadata", {})["voice_sample"] = sample
+    doc["metadata"]["voice_profile"] = profile
+    doc.setdefault("audit_log", []).append({
+        "op": "calibrate",
+        "profile": profile,
+        "timestamp": now_iso(),
+    })
+    save_doc(path, doc)
+    print(
+        f"Calibrated voice from {profile['sentences']} sentence(s): "
+        f"mean={profile['mean_words']}w, sd={profile['sd_words']}w, "
+        f"contractions={profile['contractions']}, dashes={profile['dashes']}, semicolons={profile['semicolons']}"
+    )
+
+
 def cmd_export(args: argparse.Namespace) -> None:
     path = Path(args.doc)
     doc = load_doc(path)
@@ -371,6 +394,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_loop.add_argument("--json", action="store_true", help="Output machine-readable JSON")
     p_loop.add_argument("--fail-on-target", action="store_true", help="Exit 2 if score exceeds target")
     p_loop.set_defaults(func=cmd_loop)
+
+    p_cal = sub.add_parser("calibrate", help="Calibrate tone and rhythm from 2-3 user-written sentences")
+    p_cal.add_argument("doc")
+    p_cal.add_argument("--sample", help="2-3 sentences written by the user")
+    p_cal.add_argument("--file", help="Path to a text file containing 2-3 user sentences")
+    p_cal.set_defaults(func=cmd_calibrate)
 
     p_export = sub.add_parser("export", help="Export assembled prose from JSON")
     p_export.add_argument("doc")
