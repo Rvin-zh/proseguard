@@ -1,4 +1,15 @@
-# Iterative Humanize Loop, Sentence-Length Prompts & Free Detectors
+# Topic Reasoning, Humanize Loop & Over-Punctuation Guide
+
+## 0. Topic & Background Reasoning Step (Run Before Drafting)
+
+Before adding the first sentence, answer these four questions in 1 line each (and optionally record them with `set-meta voice_plan "..."`):
+
+1. **Writer profile:** What is the writer's actual background (e.g., BSc Computer Engineering grad, applied AI engineer, founder), and what plain vocabulary fits them?
+2. **Topic & venue:** What is the document's exact purpose (MSc SOP, academic CV, cold email to a lab, technical postmortem), and what tone does that venue reward?
+3. **Reader knowledge:** What basics would this writer *not* explain to this reader? (Skip generic definitions; lead with concrete decisions, trade-offs, or results.)
+4. **Punctuation & rhythm target:** Stick to periods and light commas. Ban semicolons in short emails, avoid `>= 4` commas in one sentence, avoid reveal colons (`"The reason is simple:"`), and mix short (`6–12w`), medium (`14–22w`), and longer (`24–34w`) sentences.
+
+---
 
 ## 1. Sentence-Length Diversity Prompts
 
@@ -17,8 +28,9 @@ Revise the flagged sentences in <doc.json> using `edit-sentence` (>1 word change
 1. Break every flat run by cutting one sentence to 6-11 words or merging two short lines.
 2. Strip all banned slop words, `not X but Y` contrasts, forced triads, and trailing `, <verb>-ing` clauses.
 3. Vary sentence openers so no two adjacent sentences start with the same word or frame.
-4. Keep every verified date, GPA, metric, and repo URL unchanged.
-5. Re-run `python3 scripts/doc_editor.py loop <doc.json> --target-score 15` until PASS.
+4. Strip over-punctuation: replace semicolons with periods, split `4+`-comma sentences, remove reveal colons, parenthetical clutter, ellipses (`...`), exclamation marks, and em/en dashes.
+5. Keep every verified date, GPA, metric, and repo URL unchanged.
+6. Re-run `python3 scripts/doc_editor.py loop <doc.json> --target-score 15` until PASS.
 ```
 
 ---

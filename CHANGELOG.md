@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Adds **Stage 0: Topic & Background Reasoning** to `SKILL.md`, `references/humanize-loop.md`, and `README.md` so agents calibrate voice, vocabulary ceiling, and reader assumptions to the author's actual background and topic before drafting.
+- Adds **over-punctuation detection** to `src/proseguard/detector.py` (`semicolon_overuse`, `colon_overuse`, `comma_overload`, `parenthetical_overuse`, `exclamation_mark`, `ellipsis`).
+
 ## 1.1.0
 
 - Adds `src/proseguard/detector.py`: offline AI-pattern and sentence-rhythm detector computing a 0–100 AI-risk score, sentence-length SD, consecutive length delta, short/long tail ratios, shallow `-ing` clauses, passive clusters, repeated openers, and per-sentence rewrite directives.

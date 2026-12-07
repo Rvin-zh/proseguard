@@ -7,7 +7,7 @@ description: |
   cold emails, or technical prose for Codex, Claude Code, and Cursor.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # ProseGuard — De-AI Document Drafting & Verification
@@ -16,7 +16,11 @@ ProseGuard combines **Sepia** (`Nanako0129/sepia`) and **Humanizer** (`blader/hu
 
 ## Core Rules
 
-1. **Two-Stage Protocol (Never One-Shot):**
+1. **Three-Stage Protocol (Never One-Shot):**
+   - **Stage 0 (Topic & Background Reasoning):** Before drafting, reason explicitly about *who* is writing and *what* the topic/venue requires:
+     - *Writer background:* Domain training, technical depth, and natural register (e.g., an ML engineer writes with concrete verbs and system nouns, not literary metaphors or sales copy).
+     - *Topic & audience:* What this reader already knows (skip textbook explanations) and what proof they expect (metrics, trade-offs, failure modes, or commercial outcomes).
+     - *Voice & punctuation ceiling:* Plain periods and commas; avoid semicolons, reveal colons, em dashes, parenthetical clutter, and exclamation marks.
    - **Stage 1 (Audit & Fact List):** Inspect all source materials first (transcripts, CVs, public repositories, certificates). Extract verified facts. Never invent, guess, or inflate numbers or attributions.
    - **Stage 2 (Incremental Build):** Build prose one sentence at a time using `scripts/doc_editor.py`.
 2. **No Direct Prose Writes:**

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Offline AI-pattern and sentence-rhythm detector for ProseGuard.
+"""Offline AI-pattern, over-punctuation, and sentence-rhythm detector for ProseGuard.
 
 Computes an interpretable AI-risk score (0-100, lower is better) from
-structural tells, lexical slop, and sentence-length burstiness, and emits
-targeted rewrite directives for the iterative humanize loop.
+structural tells, lexical slop, over-punctuation, and sentence-length
+burstiness, and emits targeted rewrite directives for the humanize loop.
 """
 
 from __future__ import annotations
@@ -109,6 +109,12 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
     repeated_opener_count = 0
     flat_run_count = 0
     dash_quote_count = 0
+    over_punct_count = 0
+
+    total_semicolons = 0
+    total_colons = 0
+    total_exclamations = 0
+    total_parens = 0
 
     for sec in doc.get("section_order", []):
         sents = doc.get("sections", {}).get(sec, [])
@@ -208,6 +214,42 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
                     "instruction": "Replace em/en dashes with commas, colons, or periods and use straight ASCII quotes.",
                 })
 
+            # Over-punctuation checks at sentence level
+            no_urls = re.sub(r"https?://\S+", "", sent)
+            semicolons = no_urls.count(";")
+            colons = no_urls.count(":")
+            exclamations = no_urls.count("!")
+            parens = no_urls.count("(")
+            commas = no_urls.count(",")
+            ellipses = no_urls.count("...")
+
+            total_semicolons += semicolons
+            total_colons += colons
+            total_exclamations += exclamations
+            total_parens += parens
+
+            if commas >= 4:
+                over_punct_count += 1
+                directives.append({
+                    "location": f"{sec}:{idx}",
+                    "type": "comma_overload",
+                    "instruction": f"Sentence has {commas} commas; split into two shorter, direct sentences.",
+                })
+            if exclamations > 0:
+                over_punct_count += exclamations
+                directives.append({
+                    "location": f"{sec}:{idx}",
+                    "type": "exclamation_mark",
+                    "instruction": "Remove exclamation mark(s) from formal/professional prose.",
+                })
+            if ellipses > 0:
+                over_punct_count += ellipses
+                directives.append({
+                    "location": f"{sec}:{idx}",
+                    "type": "ellipsis",
+                    "instruction": "Remove trailing/mid-sentence ellipsis ('...') and finish the thought cleanly.",
+                })
+
         sec_metrics = sentence_length_metrics(lengths)
         section_reports.append({
             "section": sec,
@@ -218,9 +260,31 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
             "metrics": sec_metrics,
         })
 
+    total_words = sum(all_lengths)
+    if total_semicolons >= 2 or (total_words < 200 and total_semicolons >= 1):
+        over_punct_count += total_semicolons
+        directives.append({
+            "location": "global",
+            "type": "semicolon_overuse",
+            "instruction": f"Document uses {total_semicolons} semicolon(s); replace with periods or conjunctions.",
+        })
+    if total_colons >= 3:
+        over_punct_count += total_colons - 2
+        directives.append({
+            "location": "global",
+            "type": "colon_overuse",
+            "instruction": f"Document uses {total_colons} colons in prose; rewrite reveal colons into plain clauses.",
+        })
+    if total_parens >= 3:
+        over_punct_count += total_parens - 2
+        directives.append({
+            "location": "global",
+            "type": "parenthetical_overuse",
+            "instruction": f"Document has {total_parens} parenthetical asides; integrate key facts into main clauses.",
+        })
+
     global_metrics = sentence_length_metrics(all_lengths)
 
-    # Rhythm penalty: low SD or low consecutive delta when >= 3 sentences exist
     rhythm_penalty = 0
     if len(all_lengths) >= 3:
         if global_metrics["sd"] < 4.0:
@@ -255,6 +319,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
         + repeated_opener_count * 8
         + flat_run_count * 12
         + dash_quote_count * 6
+        + over_punct_count * 6
         + rhythm_penalty
     )
     ai_risk_score = min(100, raw_score)
@@ -262,7 +327,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
     return {
         "ai_risk_score": ai_risk_score,
         "risk_band": "low" if ai_risk_score <= 15 else ("moderate" if ai_risk_score <= 40 else "high"),
-        "total_words": sum(all_lengths),
+        "total_words": total_words,
         "total_sentences": len(all_lengths),
         "rhythm": global_metrics,
         "counts": {
@@ -275,6 +340,7 @@ def score_document(doc: dict[str, Any]) -> dict[str, Any]:
             "repeated_openers": repeated_opener_count,
             "flat_runs": flat_run_count,
             "dashes_and_curly_quotes": dash_quote_count,
+            "over_punctuation": over_punct_count,
         },
         "sections": section_reports,
         "directives": directives,

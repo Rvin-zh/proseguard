@@ -21,10 +21,11 @@ ProseGuard fixes all three failure modes in one portable package:
 
 ```mermaid
 flowchart LR
-    A[Source Files<br/>Transcripts, CVs, Repos] --> B[Stage 1: Fact Audit<br/>Verified Facts Only]
+    A[Source Files<br/>Transcripts, CVs, Repos] --> R[Stage 0: Topic &amp; Background<br/>Reasoning Voice Plan]
+    R --> B[Stage 1: Fact Audit<br/>Verified Facts Only]
     B --> C[Stage 2: doc_editor.py<br/>add-sentence 1 at a time]
     C --> D[edit-sentence<br/>Sepia + Humanizer &gt;1 word diff]
-    D --> E[detector.py: score &amp; loop<br/>SD, Burstiness, Slop, -ing, Openers]
+    D --> E[detector.py: score &amp; loop<br/>Rhythm, Over-Punctuation, Slop]
     E -->|Score &gt; Target| D
     E -->|Pass| F[Optional Free Detector Check<br/>RoBERTa / Binoculars / GPTZero]
     F --> G[renderer.py + pypdf<br/>Ligature-Safe A4 PDF]

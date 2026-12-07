@@ -51,6 +51,26 @@ class TestDetector(unittest.TestCase):
         self.assertEqual(clean_res["risk_band"], "low")
         self.assertGreater(len(ai_res["directives"]), 0)
 
+    def test_over_punctuation_detection(self) -> None:
+        punct_doc = {
+            "section_order": ["p1"],
+            "sections": {
+                "p1": [
+                    "We built a fast system; however, it failed later!",
+                    "First, we checked logs, second, we checked memory, third, we checked disk, fourth, we checked network...",
+                    "The result (as expected) was clear (after testing) and simple (with no errors).",
+                ]
+            },
+        }
+        res = score_document(punct_doc)
+        self.assertGreater(res["counts"]["over_punctuation"], 0)
+        types = {d["type"] for d in res["directives"]}
+        self.assertIn("semicolon_overuse", types)
+        self.assertIn("exclamation_mark", types)
+        self.assertIn("comma_overload", types)
+        self.assertIn("ellipsis", types)
+        self.assertIn("parenthetical_overuse", types)
+
     def test_score_and_loop_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             doc_path = Path(tmp) / "loop.json"
