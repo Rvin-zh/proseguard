@@ -9,9 +9,10 @@
 Asking an LLM to *"write a human-sounding motivation letter"* in one shot reliably produces structural AI tells (`not X, but Y` contrasts, uniform sentence lengths, forced triads, slop vocabulary), hallucinated metrics, and broken PDF text ligatures (`ti`, `fi`, `ft`, `ff`).
 
 ProseGuard fixes all three failure modes in one portable package:
-1. **Two-Stage Fact Auditing (Sepia):** Audits transcripts, CVs, and repositories before a single sentence is drafted.
-2. **Enforced Sentence-by-Sentence Editing (`doc_editor.py`):** Rejects multi-sentence dumps, enforces a `>1` word revision pass (`edit-sentence`) on every sentence, logs every before/after diff, and runs automated **Sepia + Humanizer** diagnostics (`stats`).
-3. **Ligature-Safe PDF Rendering (`renderer.py`):** Embeds TrueType sans-serif fonts via ReportLab and verifies `ti`/`fi`/`ft`/`ff` extraction and page count via `pypdf`.
+1. **User Voice Calibration & Topic Reasoning (Stage 0):** Captures 2–3 user-written sentences via `calibrate` to learn their natural sentence rhythm, contractions, and punctuation habits, then calibrates register to the topic and reader.
+2. **Two-Stage Fact Auditing (Sepia):** Audits transcripts, CVs, and repositories before a single sentence is drafted.
+3. **Enforced Sentence-by-Sentence Editing (`doc_editor.py`):** Rejects multi-sentence dumps, enforces a `>1` word revision pass (`edit-sentence`) on every sentence, logs every before/after diff, and runs automated **Sepia + Humanizer** diagnostics (`stats`, `score`, `loop`) checking slop words, over-punctuation (`;`, `:`, `!`, `...`, `4+` commas), and mathematical rhythm patterns (`flat_run`, `monotonic_ladder`, `alternating_metronome`, `uniform_paragraphs`).
+4. **Ligature-Safe PDF Rendering (`renderer.py`):** Embeds TrueType sans-serif fonts via ReportLab and verifies `ti`/`fi`/`ft`/`ff` extraction and page count via `pypdf`.
 
 ---
 
@@ -145,8 +146,12 @@ python3 scripts/doc_editor.py export "$DOC"
 python3 src/proseguard/renderer.py "$DOC" out.pdf
 ```
 
-### Sentence-Length Diversity Prompts & Free Detectors
-See [`references/humanize-loop.md`](references/humanize-loop.md) for copy-paste prompts that enforce mixed `6–12w` / `14–22w` / `24–34w` sentence lengths and instructions for pairing ProseGuard's offline `score`/`loop` with free detectors (local Hugging Face `roberta-base-openai-detector` / `Binoculars`, or free web checks like GPTZero).
+### Sentence-Length Diversity, Over-Punctuation & Free Detectors
+See [`references/humanize-loop.md`](references/humanize-loop.md) for:
+- **User voice calibration (`calibrate`)** & Stage 0 topic/background reasoning.
+- **Mathematical rhythm guards** avoiding flat runs (`[18, 19, 18]`), monotonic ladders (`[8, 13, 18, 24]`), alternating metronomes (`[10, 22, 9, 24]`), and uniform paragraphs.
+- **Over-punctuation checks** flagging semicolon/colon overuse, comma-overloaded clauses, parenthetical clutter, exclamation marks, and ellipses.
+- **Free AI detectors** (local Hugging Face `roberta-base-openai-detector` / `Binoculars`, or free web checks like GPTZero).
 
 ---
 
